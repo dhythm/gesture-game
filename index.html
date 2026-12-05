@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf5">
+  <title>ジェスチャーじゃんけん | JANKEN CLUB</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header><div class="bar"><div class="brand"><span class="logo">✌️</span> JANKEN CLUB</div><span class="online"><i></i> GAME ONLINE</span></div></header>
+  <main>
+    <section class="hero"><div><span class="tag">ARCADE GAME <b>/</b> 01</span><h1>ジェスチャーじゃんけん</h1><p>カメラの前で手を出して、CPUとじゃんけん対決！</p></div>
+      <div class="stickers" aria-hidden="true"><span>✊</span><span>✌️</span><span>✋</span></div>
+    </section>
+    <div class="arena">
+      <section class="panel camera"><div class="heading"><span class="number">01</span><h2>カメラプレビュー</h2><small>CAMERA</small></div>
+        <div class="inside"><div class="screen"><video id="video" muted playsinline></video><canvas id="overlay" aria-hidden="true"></canvas><div class="corners"></div>
+          <span class="signal" id="signal">● STANDBY</span><div id="placeholder"><svg viewBox="0 0 48 40" width="48" height="40" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="9" width="27" height="22" rx="4"/><path d="m31 16 12-6v20l-12-6z"/></svg><strong>カメラはオフです</strong></div>
+        </div><div class="detected">あなたの手：<strong id="detected">待機中</strong></div><button id="camera"><span aria-hidden="true">◉</span> <span id="camera-label">カメラを起動</span></button><p id="error" role="status"></p></div>
+      </section>
+      <section class="panel battle"><div class="heading"><span class="number">02</span><h2>対戦アリーナ</h2><small>BATTLE</small></div><div class="inside">
+        <div class="ring"><div class="fighter"><b>あなた</b><span id="player" class="token">?</span><small id="player-name">未選択</small></div><em>VS</em><div class="fighter cpu"><b>CPU</b><span id="cpu" class="token">?</span><small id="cpu-name">未選択</small></div></div>
+        <div id="result" role="status">対戦待機中</div><button id="start"><span aria-hidden="true">▶</span> <span id="start-label">じゃんけん開始</span></button>
+        <div class="divider">または、ボタンで手を選択</div><div class="moves"><button data-move="rock" aria-pressed="false">✊ グー</button><button data-move="scissors" aria-pressed="false">✌️ チョキ</button><button data-move="paper" aria-pressed="false">✋ パー</button></div>
+      </div></section>
+    </div>
+    <section class="panel score"><div class="heading"><span class="number">03</span><h2>スコアボード</h2><small>SCOREBOARD</small></div><dl>
+      <div><dt>勝ち</dt><dd id="wins">0</dd></div><div><dt>負け</dt><dd id="losses">0</dd></div><div><dt>あいこ</dt><dd id="draws">0</dd></div><div><dt>現在の連勝</dt><dd id="streak">0</dd></div><div><dt>最大連勝</dt><dd id="best">0</dd></div>
+    </dl></section>
+    <aside><h2>遊び方</h2><p>「カメラを起動」→「じゃんけん開始」。ポン！に合わせて手を見せよう。<br>カメラを使わないときは、グー・チョキ・パーのボタンをタップ！</p></aside>
+    <footer>映像はあなたのブラウザ内でのみ処理され、外部に送信されることはありません。</footer>
+  </main>
+</body>
+</html>
